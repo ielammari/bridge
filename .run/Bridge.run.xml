@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Bridge" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="io.github.ielammari.bridge.BridgeApplication" />
+    <module name="bridge" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="Database" run_configuration_type="ShConfigurationType" />
+    </method>
+  </configuration>
+</component>

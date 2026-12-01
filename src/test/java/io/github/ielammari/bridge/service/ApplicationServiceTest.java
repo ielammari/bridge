@@ -8,10 +8,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.ApplicationDto;
 import io.github.ielammari.bridge.dto.OfferDto;
 import io.github.ielammari.bridge.dto.OfferRequest;
@@ -27,7 +27,7 @@ import io.github.ielammari.bridge.model.Trait;
 import io.github.ielammari.bridge.repository.TraitRepository;
 import io.github.ielammari.bridge.repository.UserRepository;
 
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class ApplicationServiceTest {
 

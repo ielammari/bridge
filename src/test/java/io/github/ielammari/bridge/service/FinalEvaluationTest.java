@@ -10,10 +10,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.FinalEvaluationRequest;
 import io.github.ielammari.bridge.dto.FinalEvaluationRequest.HiringTerms;
 import io.github.ielammari.bridge.dto.FinalEvaluationRequest.InterviewData;
@@ -36,7 +36,7 @@ import io.github.ielammari.bridge.repository.TraitRepository;
 import io.github.ielammari.bridge.repository.UserRepository;
 
 /** Drives an application to the final HR decision, both outcomes. */
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class FinalEvaluationTest {
 

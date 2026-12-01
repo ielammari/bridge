@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Database",
+      "type": "shell",
+      "command": "docker compose up -d --wait db",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Interface",
+      "type": "shell",
+      "command": "npm ci && npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/src/main/frontend",
+        "env": { "PATH": "${workspaceFolder}/target/node:${env:PATH}" }
+      },
+      "windows": {
+        "options": {
+          "cwd": "${workspaceFolder}/src/main/frontend",
+          "env": { "PATH": "${workspaceFolder}\\target\\node;${env:PATH}" },
+          "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

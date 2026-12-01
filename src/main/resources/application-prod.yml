@@ -15,3 +15,10 @@ bridge:
   demo:
     enabled: false
     reset: false
+
+# The API reference is served by the demo version only.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

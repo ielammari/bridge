@@ -8,10 +8,10 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.AuthResponse;
 import io.github.ielammari.bridge.dto.GoogleSignInRequest;
 import io.github.ielammari.bridge.dto.LoginRequest;
@@ -25,7 +25,7 @@ import io.github.ielammari.bridge.repository.UserRepository;
 import io.github.ielammari.bridge.security.GoogleIdentityService;
 import io.github.ielammari.bridge.security.GoogleIdentityService.GoogleAccount;
 
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class GoogleSignInTest {
 

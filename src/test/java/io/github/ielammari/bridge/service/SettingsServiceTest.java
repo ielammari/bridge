@@ -9,9 +9,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.AccountDto;
 import io.github.ielammari.bridge.dto.AccountRequest;
 import io.github.ielammari.bridge.dto.LoginRequest;
@@ -25,7 +25,7 @@ import io.github.ielammari.bridge.model.Gender;
 import io.github.ielammari.bridge.model.NotificationType;
 import io.github.ielammari.bridge.model.Role;
 
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class SettingsServiceTest {
 

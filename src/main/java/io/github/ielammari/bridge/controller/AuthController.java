@@ -19,6 +19,7 @@ import io.github.ielammari.bridge.dto.RegisterRequest;
 import io.github.ielammari.bridge.dto.UserSummary;
 import io.github.ielammari.bridge.mapper.UserMapper;
 import io.github.ielammari.bridge.service.AuthService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 
 @RestController
@@ -32,24 +33,28 @@ public class AuthController {
 	}
 
 	@PostMapping("/register")
+	@SecurityRequirements
 	@ResponseStatus(HttpStatus.CREATED)
 	public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
 		return authService.register(request);
 	}
 
 	@PostMapping("/login")
+	@SecurityRequirements
 	public AuthResponse login(@Valid @RequestBody LoginRequest request) {
 		return authService.login(request);
 	}
 
 	/** Signs in through Google, creating a candidate for an address nobody holds. */
 	@PostMapping("/google")
+	@SecurityRequirements
 	public AuthResponse google(@Valid @RequestBody GoogleSignInRequest request) {
 		return authService.signInWithGoogle(request);
 	}
 
 	/** Read before the auth pages render, to know which methods to offer. */
 	@GetMapping("/providers")
+	@SecurityRequirements
 	public AuthProvidersDto providers() {
 		return authService.providers();
 	}

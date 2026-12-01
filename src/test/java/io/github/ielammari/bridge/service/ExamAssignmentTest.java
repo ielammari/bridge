@@ -10,10 +10,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.OfferRequest;
 import io.github.ielammari.bridge.dto.OfferRequest.RequirementSelection;
 import io.github.ielammari.bridge.dto.ProvisionAccountRequest;
@@ -36,7 +36,7 @@ import io.github.ielammari.bridge.repository.UserRepository;
  * HR hands each exam to a named expert. The exam is that expert's work and
  * nobody else's, and it reaches them only once it has an hour.
  */
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class ExamAssignmentTest {
 

@@ -7,9 +7,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.MatchDto;
 import io.github.ielammari.bridge.dto.OfferDto;
 import io.github.ielammari.bridge.dto.OfferMatchDto;
@@ -28,7 +28,7 @@ import io.github.ielammari.bridge.repository.UserRepository;
  * Exercises the matching gate through the real feed: build an offer and a
  * candidate profile, then assert whether the offer surfaces.
  */
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class MatchingServiceTest {
 

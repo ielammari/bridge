@@ -11,10 +11,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.FinalEvaluationRequest;
 import io.github.ielammari.bridge.dto.OfferRequest;
 import io.github.ielammari.bridge.dto.OfferRequest.RequirementSelection;
@@ -39,7 +39,7 @@ import io.github.ielammari.bridge.repository.UserRepository;
  * interview. The boundary is exercised directly, since the scheduler refuses a
  * slot in the past.
  */
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class EvaluationTimingTest {
 

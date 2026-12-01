@@ -9,10 +9,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.CandidateDossierDto;
 import io.github.ielammari.bridge.dto.EducationRequest;
 import io.github.ielammari.bridge.dto.OfferDto;
@@ -33,7 +33,7 @@ import io.github.ielammari.bridge.repository.TraitRepository;
 import io.github.ielammari.bridge.repository.UserRepository;
 
 /** Who may open a person, and what they find when they do. */
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class PeopleServiceTest {
 

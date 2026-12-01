@@ -8,9 +8,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.CandidateProfileDto;
 import io.github.ielammari.bridge.dto.EducationDto;
 import io.github.ielammari.bridge.dto.EducationRequest;
@@ -21,7 +21,7 @@ import io.github.ielammari.bridge.exception.ApiException;
 import io.github.ielammari.bridge.model.Degree;
 import io.github.ielammari.bridge.repository.TraitRepository;
 
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class ProfileServiceTest {
 

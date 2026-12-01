@@ -7,9 +7,9 @@ import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.ielammari.bridge.IntegrationTest;
 import io.github.ielammari.bridge.dto.AuthResponse;
 import io.github.ielammari.bridge.dto.LoginRequest;
 import io.github.ielammari.bridge.dto.RegisterRequest;
@@ -18,7 +18,7 @@ import io.github.ielammari.bridge.model.Gender;
 import io.github.ielammari.bridge.model.Role;
 import io.github.ielammari.bridge.model.User;
 
-@SpringBootTest
+@IntegrationTest
 @Transactional
 class AuthServiceTest {
 

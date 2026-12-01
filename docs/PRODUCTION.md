@@ -1,8 +1,8 @@
 # Running Bridge in production
 
-Production is the clean version of Bridge: no demonstration data, a schema created in one step with the trait catalogue, and one first recruiter taken from the environment. It needs PostgreSQL 16, a place on disk for CVs, and HTTPS in front of it.
+Production is the clean version of Bridge: no demonstration data, its own database whose schema is created in one step with the trait catalog, CVs kept apart from the demo's, and a single first recruiter taken from the environment, who chooses a new password at first sign-in. On a server it needs PostgreSQL 16, a place on disk for CVs, and HTTPS in front of it.
 
-There are two ways to run it: [as containers](#as-containers), with everything in Docker, or [as a jar](#as-a-jar) on a machine that already has Java and PostgreSQL.
+It can be tried [on your own computer](#on-your-own-computer), beside the demo, and deployed on a server [as containers](#as-containers), with everything in Docker, or [as a jar](#as-a-jar) on a machine that already has Java and PostgreSQL.
 
 ## Secrets
 
@@ -14,6 +14,30 @@ There are two ways to run it: [as containers](#as-containers), with everything i
 | `BRIDGE_GOOGLE_CLIENT_ID` | Optional. Enables Google sign in for candidates. |
 
 They live in a `.env` file beside the application, readable by its user only (`chmod 600 .env`). Once the first recruiter exists, the two `BRIDGE_ADMIN_` lines are no longer read and can be removed. Further recruiter and expert accounts are created from **Paramètres**.
+
+## On your own computer
+
+With JDK 21 and Docker, as for the [demo](RUNNING.md), the clean version runs from a terminal on its own database, at port 5433, with CVs in `storage/prod/cv`.
+
+Add three values to `.env`. A signing key can come from `openssl rand -hex 32`, and the password must meet the [password policy](HOW-IT-WORKS.md#rules-and-access):
+
+```properties
+BRIDGE_JWT_SECRET=<64 hexadecimal characters>
+BRIDGE_ADMIN_EMAIL=admin@example.com
+BRIDGE_ADMIN_PASSWORD=<a strong password>
+```
+
+Then:
+
+```bash
+docker compose up -d db-prod
+./mvnw package -Pprod
+java -jar target/prod/bridge-prod.jar
+```
+
+- The prod build lives in `target/prod`, apart from the demo build, and uses the `prod` profile by default, though any build runs clean with `--spring.profiles.active=prod`.
+- Both versions use port 8080, so run one at a time, or start this one with `--server.port=8081`.
+- The application refuses to start without the signing key, or without the recruiter's details while no recruiter exists.
 
 ## As containers
 
@@ -119,6 +143,10 @@ server {
 ## Google sign in
 
 Add the production address, for example `https://bridge.example.com`, to the **Authorized JavaScript origins** of the OAuth client, set `BRIDGE_GOOGLE_CLIENT_ID`, and restart. Once the consent screen is published, any Google account can sign in, not only test users.
+
+## Monitoring
+
+`GET /api/v1/health` needs no sign-in and answers `200` while the application and its database are up, so an uptime monitor can point at it.
 
 ## Backups
 
