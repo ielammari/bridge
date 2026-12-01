@@ -10,8 +10,8 @@ It can be tried [on your own computer](#on-your-own-computer), beside the demo, 
 | --- | --- |
 | `BRIDGE_JWT_SECRET` | Signs the session tokens. At least 32 characters; `openssl rand -hex 32` gives 64. Changing it signs everyone out. |
 | `BRIDGE_DB_PASSWORD` | The database password. |
-| `BRIDGE_ADMIN_EMAIL`, `BRIDGE_ADMIN_PASSWORD` | The first recruiter, created at the first start. The password follows the policy and is replaced at first sign in. |
-| `BRIDGE_GOOGLE_CLIENT_ID` | Optional. Enables Google sign in for candidates. |
+| `BRIDGE_ADMIN_EMAIL`, `BRIDGE_ADMIN_PASSWORD` | The first recruiter, created at the first start. The password follows the policy and is replaced at first sign-in. |
+| `BRIDGE_GOOGLE_CLIENT_ID` | Optional. Enables Google sign-in for candidates. |
 
 They live in a `.env` file beside the application, readable by its user only (`chmod 600 .env`). Once the first recruiter exists, the two `BRIDGE_ADMIN_` lines are no longer read and can be removed. Further recruiter and expert accounts are created from **Paramètres**.
 
@@ -140,7 +140,7 @@ server {
 
 `client_max_body_size` lets a 5 MB CV through; nginx stops at 1 MB by default.
 
-## Google sign in
+## Google sign-in
 
 Add the production address, for example `https://bridge.example.com`, to the **Authorized JavaScript origins** of the OAuth client, set `BRIDGE_GOOGLE_CLIENT_ID`, and restart. Once the consent screen is published, any Google account can sign in, not only test users.
 

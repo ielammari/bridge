@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 1040 260" role="img" aria-labelledby="t">
+  <title id="t">An application moves from NOUVELLE to EN_REVUE, EXAMEN_TECHNIQUE and ENTRETIEN_RH, and ends in EMBAUCHEE or, from any of the last three, REFUSEE.</title>
+  <style>
+    .code { font: 700 13px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; fill: #ffffff; letter-spacing: .2px; }
+    .mean { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #ffffff; fill-opacity: .78; }
+    .lbl  { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #b1bac4; }
+    .step { fill: #303688; stroke: #4d56b3; stroke-width: 1.5; }
+    .hire { fill: #835d1b; stroke: #a8792b; stroke-width: 1.5; }
+    .fail { fill: #8f2d3b; stroke: #b8475a; stroke-width: 1.5; }
+    .ring { fill: none; stroke-width: 1; stroke-opacity: .6; }
+    .fwd  { fill: none; stroke: #a8792b; stroke-width: 2; stroke-linecap: round; }
+    .ref  { fill: none; stroke: #b8475a; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="a-fwd" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#a8792b"/>
+    </marker>
+    <marker id="a-ref" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#b8475a"/>
+    </marker>
+  </defs>
+
+  <!-- forward path -->
+  <path class="fwd" d="M178,56 H226" marker-end="url(#a-fwd)"/>
+  <path class="fwd" d="M390,56 H438" marker-end="url(#a-fwd)"/>
+  <path class="fwd" d="M602,56 H650" marker-end="url(#a-fwd)"/>
+  <path class="fwd" d="M814,56 H860" marker-end="url(#a-fwd)"/>
+  <text class="lbl" x="202" y="15" text-anchor="middle">opened</text>
+  <text class="lbl" x="414" y="15" text-anchor="middle">approved</text>
+  <text class="lbl" x="626" y="15" text-anchor="middle">approved</text>
+  <text class="lbl" x="838" y="15" text-anchor="middle">approved</text>
+
+  <!-- refusals -->
+  <path class="ref" d="M308,94 V184 Q308,200 324,200 H433" marker-end="url(#a-ref)"/>
+  <path class="ref" d="M520,94 V157" marker-end="url(#a-ref)"/>
+  <path class="ref" d="M732,94 V184 Q732,200 716,200 H607" marker-end="url(#a-ref)"/>
+
+  <!-- statuses in progress -->
+  <rect class="step" x="20"  y="24" width="152" height="64" rx="12"/>
+  <rect class="step" x="232" y="24" width="152" height="64" rx="12"/>
+  <rect class="step" x="444" y="24" width="152" height="64" rx="12"/>
+  <rect class="step" x="656" y="24" width="152" height="64" rx="12"/>
+  <text class="code" x="96"  y="52" text-anchor="middle">NOUVELLE</text>
+  <text class="mean" x="96"  y="71" text-anchor="middle">new</text>
+  <text class="code" x="308" y="52" text-anchor="middle">EN_REVUE</text>
+  <text class="mean" x="308" y="71" text-anchor="middle">under review</text>
+  <text class="code" x="520" y="52" text-anchor="middle">EXAMEN_TECHNIQUE</text>
+  <text class="mean" x="520" y="71" text-anchor="middle">technical exam</text>
+  <text class="code" x="732" y="52" text-anchor="middle">ENTRETIEN_RH</text>
+  <text class="mean" x="732" y="71" text-anchor="middle">final interview</text>
+
+  <!-- final statuses, ringed -->
+  <rect class="ring" x="864" y="20" width="160" height="72" rx="16" stroke="#a8792b"/>
+  <rect class="hire" x="868" y="24" width="152" height="64" rx="12"/>
+  <text class="code" x="944" y="52" text-anchor="middle">EMBAUCHEE</text>
+  <text class="mean" x="944" y="71" text-anchor="middle">hired</text>
+
+  <rect class="ring" x="440" y="164" width="160" height="72" rx="16" stroke="#b8475a"/>
+  <rect class="fail" x="444" y="168" width="152" height="64" rx="12"/>
+  <text class="code" x="520" y="196" text-anchor="middle">REFUSEE</text>
+  <text class="mean" x="520" y="215" text-anchor="middle">refused</text>
+</svg>

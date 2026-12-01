@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 424" role="img" aria-labelledby="t">
+  <title id="t">A request goes from the React browser app through the security chain, the account setup guard and a controller to a service. The service reads and writes CV files, and PostgreSQL through a repository, then returns its result to the controller, which answers the browser in JSON, or in PDF for a CV. An exception from the guard, the controller or the service goes to the error handler, which answers with a code and a message. The security chain itself answers 401 or 403 to a request without a valid token or the right role.</title>
+  <style>
+    .name { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #ffffff; }
+    .sub  { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #ffffff; fill-opacity: .78; }
+    .lbl  { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #b1bac4; }
+    .code { font: 700 10.5px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; fill: #b1bac4; }
+    .client { fill: #232a52; stroke: #5a63c0; stroke-width: 1.5; }
+    .app    { fill: #303688; stroke: #4d56b3; stroke-width: 1.5; }
+    .store  { fill: #835d1b; stroke: #a8792b; stroke-width: 1.5; }
+    .lid    { fill: #9a6f24; stroke: #a8792b; stroke-width: 1.5; }
+    .err    { fill: #8f2d3b; stroke: #b8475a; stroke-width: 1.5; }
+    .req  { fill: none; stroke: #a8792b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .bad  { fill: none; stroke: #b8475a; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="a-req" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#a8792b"/>
+    </marker>
+    <marker id="a-bad" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#b8475a"/>
+    </marker>
+  </defs>
+  <!-- request -->
+  <path class="req" d="M158,96 H226" marker-end="url(#a-req)"/>
+  <text class="lbl" x="192" y="87" text-anchor="middle">JSON or PDF,</text>
+  <text class="lbl" x="192" y="114" text-anchor="middle">Bearer token</text>
+  <path class="req" d="M390,96 H438" marker-end="url(#a-req)"/>
+  <path class="req" d="M602,96 H650" marker-end="url(#a-req)"/>
+  <path class="req" d="M716,134 V198" marker-end="url(#a-req)"/>
+  <path class="req" d="M814,226 H862" marker-end="url(#a-req)"/>
+  <path class="req" d="M716,274 V337" marker-end="url(#a-req)"/>
+  <path class="req" d="M928,274 V337" marker-end="url(#a-req)"/>
+  <!-- answer -->
+  <path class="req" d="M960,338 V274" marker-end="url(#a-req)"/>
+  <path class="req" d="M748,338 V274" marker-end="url(#a-req)"/>
+  <path class="req" d="M862,246 H814" marker-end="url(#a-req)"/>
+  <path class="req" d="M748,198 V134" marker-end="url(#a-req)"/>
+  <path class="req" d="M732,58 V34 Q732,24 722,24 H96 Q86,24 86,34 V58" marker-end="url(#a-req)"/>
+  <text class="lbl" x="409" y="15" text-anchor="middle">JSON or PDF</text>
+  <!-- refusals -->
+  <path class="bad" d="M270,134 V166 Q270,176 260,176 H158" marker-end="url(#a-bad)"/>
+  <text class="code" x="214" y="167" text-anchor="middle">401, 403</text>
+  <path class="bad" d="M520,134 V198" marker-end="url(#a-bad)"/>
+  <path class="bad" d="M668,134 L592,198" marker-end="url(#a-bad)"/>
+  <path class="bad" d="M650,236 H602" marker-end="url(#a-bad)"/>
+  <text class="lbl" x="573" y="173" text-anchor="middle">exceptions</text>
+  <path class="bad" d="M438,236 H158" marker-end="url(#a-bad)"/>
+  <text class="lbl" x="192" y="227" text-anchor="middle">code,</text>
+  <text class="lbl" x="192" y="254" text-anchor="middle">message</text>
+  <!-- browser -->
+  <rect class="client" x="20" y="64" width="132" height="204" rx="12"/>
+  <text class="name" x="86" y="162" text-anchor="middle">Browser</text>
+  <text class="sub"  x="86" y="181" text-anchor="middle">React</text>
+  <!-- application -->
+  <rect class="app" x="232" y="64" width="152" height="64" rx="12"/>
+  <text class="name" x="308" y="92" text-anchor="middle">Security chain</text>
+  <text class="sub"  x="308" y="111" text-anchor="middle">token and role</text>
+  <rect class="app" x="444" y="64" width="152" height="64" rx="12"/>
+  <text class="name" x="520" y="92" text-anchor="middle">Account setup</text>
+  <text class="name" x="520" y="110" text-anchor="middle">guard</text>
+  <rect class="app" x="656" y="64" width="152" height="64" rx="12"/>
+  <text class="name" x="732" y="101" text-anchor="middle">Controller</text>
+  <rect class="app" x="656" y="204" width="152" height="64" rx="12"/>
+  <text class="name" x="732" y="232" text-anchor="middle">Service</text>
+  <text class="sub"  x="732" y="251" text-anchor="middle">rules</text>
+  <rect class="app" x="868" y="204" width="152" height="64" rx="12"/>
+  <text class="name" x="944" y="241" text-anchor="middle">Repository</text>
+  <rect class="err" x="444" y="204" width="152" height="64" rx="12"/>
+  <text class="name" x="520" y="241" text-anchor="middle">Error handler</text>
+  <!-- storage -->
+  <path class="store" d="M656,353 V399 A76,9 0 0 0 808,399 V353"/>
+  <ellipse class="lid" cx="732" cy="353" rx="76" ry="9"/>
+  <text class="name" x="732" y="386" text-anchor="middle">CV files</text>
+  <path class="store" d="M868,353 V399 A76,9 0 0 0 1020,399 V353"/>
+  <ellipse class="lid" cx="944" cy="353" rx="76" ry="9"/>
+  <text class="name" x="944" y="386" text-anchor="middle">PostgreSQL</text>
+</svg>
