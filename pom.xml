@@ -10,13 +10,13 @@
 	</parent>
 	<groupId>io.github.ielammari</groupId>
 	<artifactId>bridge</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>bridge</name>
 	<description>Recruitment platform</description>
 
 	<properties>
 		<java.version>21</java.version>
-		<node.version>v22.11.0</node.version>
+		<node.version>v22.23.5</node.version>
 		<frontend.dir>${project.basedir}/src/main/frontend</frontend.dir>
 		<skipFrontend>false</skipFrontend>
 		<springdoc.version>3.2.0</springdoc.version>
